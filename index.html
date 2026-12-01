@@ -110,6 +110,8 @@
   .ctrls{display:contents;}          /* the pad and the button are laid out by .controls */
   #dpad{order:-1;}                   /* movement: left hand */
   .startwrap{order:1;}
+  /* 1 Dec: on a phone on its side the Start shift key sat over the bottom floor until the first tap — compact, no hint line */
+  @media (orientation:landscape) and (max-height:560px){ .controls[class] .startwrap .hint{display:none;} .controls[class] #startBtn2{font-size:13px;padding:8px 12px;min-height:44px;} }
   #fireBtn{order:2; width:66px; height:66px; flex:none;}   /* action: right hand, thumb-sized.
                                  flex:none because the row is tight at 375px and a shrunk
                                  round button renders as an OVAL (measured 55x66 on a phone). */
