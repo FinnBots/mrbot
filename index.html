@@ -1210,6 +1210,11 @@ body:not(.mode-paid) .app .facts{ display:block !important; }
 @keyframes fb-coach-in-at{ from{ transform:translateY(10px); } }
 @media (prefers-reduced-motion: reduce){ .fb-coach{ animation:none; transition:none; } }
 </style>
+<style id="fb-read">/* words that can be read, light and dark (check-contrast.js, 23 Dec 2026) */
+body .modebar .modepill:not(.active){ color:#f4eef2; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .iconbtn{ color:#fff; background:none; } :root:not([data-theme="light"]) .modebar .modepill:not(.active){ color:#f4eef2; } }
+:root[data-theme="dark"] .iconbtn{ color:#fff; background:none; } :root[data-theme="dark"] .modebar .modepill:not(.active){ color:#f4eef2; }
+</style>
 </head>
 <body>
 <div class="wrap app">
