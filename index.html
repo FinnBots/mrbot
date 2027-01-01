@@ -1639,12 +1639,18 @@ body .modebar .modepill:not(.active){ color:#f4eef2; }
     var k = KMAP[e.key]; if(k){ setKey(k,false); e.preventDefault(); }
   });
   // dpad
-  var dpad = $id("dpad");
+  var dpad = $id("dpad"), tail = null;
   if(dpad){
   Array.prototype.forEach.call(dpad.querySelectorAll("button"), function(b){
     var dir = b.getAttribute("data-dir");
-    function on(ev){ ev.preventDefault(); setKey(dir,true); b.classList.add("on"); }
-    function off(ev){ ev.preventDefault(); setKey(dir,false); b.classList.remove("on"); }
+    /* A FLICK COUNTS (1 Jan 2027): on a swipe phone the key is down only while the finger moves, so a quick flick walked Mr Bot a few
+       pixels and he looked stuck. There a press lasts at least a third of a second; a new direction ends it. Keys elsewhere: as before. */
+    var t0 = 0, down = false;
+    function on(ev){ ev.preventDefault(); if(tail){ clearTimeout(tail.t); setKey(tail.d,false); tail = null; }
+      t0 = Date.now(); down = true; setKey(dir,true); b.classList.add("on"); }
+    function off(ev){ ev.preventDefault(); b.classList.remove("on"); if(!down) return; down = false;
+      var left = document.documentElement.classList.contains("fb-swipe") ? 330 - (Date.now() - t0) : 0;
+      if(left > 0) tail = { d:dir, t:setTimeout(function(){ tail = null; setKey(dir,false); }, left) }; else setKey(dir,false); }
     b.addEventListener("pointerdown", on);
     b.addEventListener("pointerup", off);
     b.addEventListener("pointerleave", off);
